@@ -4,6 +4,8 @@ Archive invoice and receipt emails, keep a Google Sheets ledger, and send a mont
 
 Text-based PDFs are read with n8n Extract from File and a rule-based parser. Scanned-image OCR is not part of the free pack. Archival and missing-invoice reminders work at $0 without OCR. If a scan has no text layer, fill the amount on the `needs_review` row by hand.
 
+**Paid packs:** Standard ($29) and Pro ($49) are available on Gumroad: [https://grokbotuser62.gumroad.com/l/invoice-inbox-ledger-n8n](https://grokbotuser62.gumroad.com/l/invoice-inbox-ledger-n8n)
+
 ## Get the free files
 
 ```bash
@@ -12,6 +14,15 @@ cd invoice-inbox-ledger-free
 ```
 
 GitHub Download ZIP: open the repository page, click **Code**, then **Download ZIP**. Unpack the archive and open the extracted folder. The free workflows live in `workflows/`.
+
+## Google Sheets templates
+
+Create a Google Sheet with 4 tabs by importing the CSV files in `sheets/`. Keep the tab names and column names unchanged:
+
+- `sheets/Invoices.csv` → tab `Invoices`
+- `sheets/Expected_Vendors.csv` → tab `Expected_Vendors`
+- `sheets/Activity_Log.csv` → tab `Activity_Log`
+- `sheets/Error_Log.csv` → tab `Error_Log`
 
 ## How the free workflows fit together
 
@@ -45,6 +56,8 @@ flowchart LR
 | Optional BYOK OCR | No | No | Yes, Config.ocr_enabled default FALSE |
 | Historical backfill | No | No | Yes |
 | License | MIT | Single-company commercial | Single-company commercial |
+
+Standard ($29) and Pro ($49): [https://grokbotuser62.gumroad.com/l/invoice-inbox-ledger-n8n](https://grokbotuser62.gumroad.com/l/invoice-inbox-ledger-n8n)
 
 Paid files, commercial licenses, and ZIP archives are not part of `free-mit-repo`.
 

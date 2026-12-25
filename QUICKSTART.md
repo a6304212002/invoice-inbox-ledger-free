@@ -1,6 +1,6 @@
 # Quickstart
 
-1. Import `sheets/invoice-inbox-ledger-free-sheets.xlsx` into Google Sheets, or create tabs from the CSV files. Keep the column names unchanged.
+1. Create a Google Sheet with 4 tabs by importing the CSV files in `sheets/`: `sheets/Invoices.csv`, `sheets/Expected_Vendors.csv`, `sheets/Activity_Log.csv`, and `sheets/Error_Log.csv`. Keep the exact tab names and column names unchanged.
 2. In n8n, import `workflows/free-1-gmail-archive-ledger.json` and `workflows/free-2-monthly-missing-reminder.json`.
 3. Connect Gmail, Google Drive, and Google Sheets credentials. The exported files do not include credentials.
 4. Replace `YOUR_SPREADSHEET_ID`, `YOUR_DRIVE_FOLDER_ID`, and `YOUR_REMINDER_EMAIL`.
