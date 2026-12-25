@@ -1,0 +1,2 @@
+activity_id,occurred_at,idempotency_key,message_id,workflow,event_type,detail,execution_id
+AC-sample-01,2026-11-18T09:00:00+08:00,invoice:msg-sample-nw-001+hash-sample-nw-001,msg-sample-nw-001,free-1,invoice_archived,Northwind Sample Co. 105.00 USD,sample

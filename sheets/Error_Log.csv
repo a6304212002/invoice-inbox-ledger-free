@@ -1,0 +1,2 @@
+error_id,occurred_at,workflow,node,message_id,attachment_name,error_code,error_summary,retryable,payload_excerpt,resolved,execution_id,status
+ER-sample-01,2026-11-19T10:00:00+08:00,free-1,Parse invoice fields,msg-sample-bad-001,invoice-bad.pdf,unparseable_invoice,"Missing fields: total,currency",FALSE,Vendor: Contoso Supplies,FALSE,sample,needs_review

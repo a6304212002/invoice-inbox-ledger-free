@@ -1,0 +1,4 @@
+vendor,sender_pattern,subject_pattern,expected_day,category,baseline_amount,active,notes
+Northwind Sample Co.,northwind.example.com,invoice,18,supplies,105.00,TRUE,Sample vendor
+Contoso Supplies,contoso.example.org,invoice,20,operations,80.00,TRUE,Sample vendor
+Fabrikam Logistics,fabrikam.example.com,receipt,22,logistics,60.00,TRUE,Sample vendor
