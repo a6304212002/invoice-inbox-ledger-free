@@ -1,0 +1,36 @@
+{
+  "notes": "Synthetic example.com / example.org data only.",
+  "cases": {
+    "T1": {
+      "message_id": "msg-t1-northwind-001",
+      "sender": "billing@northwind.example.com",
+      "subject": "Invoice INV-1001 from Northwind Sample Co.",
+      "attachment_name": "invoice-INV-1001.pdf",
+      "mime_type": "application/pdf",
+      "attachment_base64": "JVBERi0xLjQKMSAwIG9iaiA8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4gZW5kb2JqCjIgMCBvYmogPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4gZW5kb2JqCjMgMCBvYmogPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4gZW5kb2JqCjQgMCBvYmogPDwgL0xlbmd0aCAyNDggPj4gc3RyZWFtCkJUIC9GMSAxMiBUZiA1MCA3NTAgVGQKKFZlbmRvcjogTm9ydGh3aW5kIFNhbXBsZSBDby4pIFRqCjAgLTE2IFRkIChJbnZvaWNlIERhdGU6IDIwMjYtMTEtMTgpIFRqCjAgLTE2IFRkIChJbnZvaWNlIE51bWJlcjogSU5WLTEwMDEpIFRqCjAgLTE2IFRkIChTdWJ0b3RhbDogMTAwLjAwKSBUagowIC0xNiBUZCAoVGF4OiA1LjAwKSBUagowIC0xNiBUZCAoVG90YWw6IDEwNS4wMCkgVGoKMCAtMTYgVGQgKEN1cnJlbmN5OiBVU0QpIFRqCkVUCmVuZHN0cmVhbSBlbmRvYmoKNSAwIG9iaiA8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4gZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwNTQwIDAwMDAwIG4gCnRyYWlsZXIgPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNjEwCiUlRU9GCg==",
+      "expected": "Archive to 2026/11, one Invoices row, Activity_Log invoice_archived"
+    },
+    "T2": {
+      "replay_of": "T1",
+      "expected": "No duplicate Invoices row, Activity_Log invoice_replayed"
+    },
+    "T3": {
+      "message_id": "msg-t3-digest-001",
+      "sender": "newsletter@example.org",
+      "subject": "Weekly digest",
+      "attachment_name": "notes.txt",
+      "mime_type": "text/plain",
+      "body_text": "Team notes for the week.",
+      "expected": "Ignored. No Invoices or Error_Log write."
+    },
+    "T4": {
+      "message_id": "msg-t4-bad-001",
+      "sender": "invoices@contoso.example.org",
+      "subject": "Invoice INV-BAD from Contoso Supplies",
+      "attachment_name": "invoice-bad.pdf",
+      "mime_type": "application/pdf",
+      "attachment_base64": "JVBERi0xLjQKMSAwIG9iaiA8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4gZW5kb2JqCjIgMCBvYmogPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4gZW5kb2JqCjMgMCBvYmogPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4gZW5kb2JqCjQgMCBvYmogPDwgL0xlbmd0aCAxNzQgPj4gc3RyZWFtCkJUIC9GMSAxMiBUZiA1MCA3NTAgVGQKKFZlbmRvcjogQ29udG9zbyBTdXBwbGllcykgVGoKMCAtMTYgVGQgKEludm9pY2UgRGF0ZTogMjAyNi0xMS0xOSkgVGoKMCAtMTYgVGQgKEludm9pY2UgTnVtYmVyOiBJTlYtQkFEKSBUagowIC0xNiBUZCAoVGhhbmsgeW91IGZvciB5b3VyIGJ1c2luZXNzKSBUagpFVAplbmRzdHJlYW0gZW5kb2JqCjUgMCBvYmogPDwgL1R5cGUgL0ZvbnQgL1N1YnR5cGUgL1R5cGUxIC9CYXNlRm9udCAvSGVsdmV0aWNhID4+IGVuZG9iagp4cmVmCjAgNgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDQ2NiAwMDAwMCBuIAp0cmFpbGVyIDw8IC9TaXplIDYgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjUzNgolJUVPRgo=",
+      "expected": "Error_Log unparseable_invoice and needs_review, no crash"
+    }
+  }
+}
