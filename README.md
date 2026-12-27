@@ -61,6 +61,13 @@ Standard ($29) and Pro ($49): [https://grokbotuser62.gumroad.com/l/invoice-inbox
 
 Paid files, commercial licenses, and ZIP archives are not part of `free-mit-repo`.
 
+## Known limitations
+
+- The free Gmail workflow records one invoice per run. When several invoice emails arrive at once, they need several runs.
+- The free workflow dedupes on `message_id` + `attachment_hash` only. There is no `vendor_invoice_key` (vendor + invoice number + total) check, so the same invoice sent twice as different emails or files can create two ledger rows.
+
+The Standard and Pro packs process every matching invoice in a run and add the `vendor_invoice_key` dedupe.
+
 ## Verification boundary
 
 All 12 workflows were imported into a clean self-hosted local n8n 2.50.20 instance. A local mock-transport dry-run covered Free, Standard, and Pro key paths, including optional BYOK OCR against a loopback mock.
