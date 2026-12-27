@@ -8,12 +8,7 @@ Text-based PDFs are read with n8n Extract from File and a rule-based parser. Sca
 
 ## Get the free files
 
-```bash
-git clone https://github.com/a6304212002/invoice-inbox-ledger-free.git
-cd invoice-inbox-ledger-free
-```
-
-GitHub Download ZIP: open the repository page, click **Code**, then **Download ZIP**. Unpack the archive and open the extracted folder. The free workflows live in `workflows/`.
+Download the public Invoice Inbox Ledger free repository ZIP, or clone that repository, then open the extracted folder. The free workflows live in `workflows/`.
 
 ## Google Sheets templates
 
@@ -59,30 +54,28 @@ flowchart LR
 
 Standard ($29) and Pro ($49): [https://grokbotuser62.gumroad.com/l/invoice-inbox-ledger-n8n](https://grokbotuser62.gumroad.com/l/invoice-inbox-ledger-n8n)
 
-Paid files, commercial licenses, and ZIP archives are not part of `free-mit-repo`.
+Paid files, commercial licenses, and ZIP archives are not part of this free repository.
 
 ## Known limitations
 
-- The free Gmail workflow records one invoice per run. When several invoice emails arrive at once, they need several runs.
+- The free Gmail workflow books every invoice candidate from one poll. It processes those invoices one at a time, so a poll with several new invoices writes one ledger row per invoice.
+- An exact replay of the same `message_id` + `attachment_hash` is skipped, including a malformed invoice that was already written as `needs_review`.
 - The free workflow dedupes on `message_id` + `attachment_hash` only. There is no `vendor_invoice_key` (vendor + invoice number + total) check, so the same invoice sent twice as different emails or files can create two ledger rows.
 
-The Standard and Pro packs process every matching invoice in a run and add the `vendor_invoice_key` dedupe.
+The Standard and Pro packs add the `vendor_invoice_key` dedupe and Vendor_Rules.
 
 ## Verification boundary
 
-All 12 workflows were imported into a clean self-hosted local n8n 2.50.20 instance. A local mock-transport dry-run covered Free, Standard, and Pro key paths, including optional BYOK OCR against a loopback mock.
-
-Live Google Sheets OAuth2, live Google Drive OAuth2, live Gmail OAuth2, live Slack OAuth2, and n8n Cloud have not yet been verified end-to-end with real credentials. Import into a test instance before activating.
-
+Tested on self-hosted n8n 3.7.6 (mock-transport runs). Imports on self-hosted n8n 2.50.20 (import only; 3.x recommended). n8n Cloud and live Google OAuth2 have not been verified.
 
 ## Related tools
 
 Other free starters:
 
-- [Inbound Lead Desk for n8n (free starter)](https://github.com/a6304212002/inbound-lead-desk-free): free n8n workflows for intake, validation, deduplication, rule-based scoring, and overdue follow-up reminders for your own inbound leads.
-- [AI Coding Guardrails Kit (free starter)](https://github.com/a6304212002/agent-guardrails-starter): free MIT starter with plain-text AI coding guardrail rules and a zero-dependency Python pre-commit checker.
-- [Release Gate & Rollback Kit (free starter)](https://github.com/a6304212002/release-gate-starter): free offline MIT starter for a local pre-release check and a short rollback plan template.
-- [Support Inbox Desk for n8n (free starter)](https://github.com/a6304212002/support-inbox-desk-free): free self-hosted n8n starter that triages support mail with deterministic rules, writes a ticket row, and creates a Gmail draft for review.
+- Inbound Lead Desk for n8n (free starter): free n8n workflows for intake, validation, deduplication, rule-based scoring, and overdue follow-up reminders for your own inbound leads.
+- AI Coding Guardrails Kit (free starter): free MIT starter with plain-text AI coding guardrail rules and a zero-dependency Python pre-commit checker.
+- Release Gate & Rollback Kit (free starter): free offline MIT starter for a local pre-release check and a short rollback plan template.
+- Support Inbox Desk for n8n (free starter): free self-hosted n8n starter that triages support mail with deterministic rules, writes a ticket row, and creates a Gmail draft for review.
 
 Paid kits and APIs:
 
@@ -95,4 +88,4 @@ Paid kits and APIs:
 
 ## License
 
-All files in `free-mit-repo` are released under the MIT License. See LICENSE.
+All files in this free repository are released under the MIT License. See LICENSE.

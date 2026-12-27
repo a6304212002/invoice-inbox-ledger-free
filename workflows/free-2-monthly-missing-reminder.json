@@ -9,11 +9,12 @@
       "position": [
         0,
         500
-      ]
+      ],
+      "id": "ceebc14d-edfd-4264-85f7-a7977a87e458"
     },
     {
       "parameters": {
-        "content": "Monthly missing-invoice reminder. Reads Expected_Vendors, Invoices, Error_Log, and Activity_Log. Sends one Gmail digest per YYYY-MM.",
+        "content": "Monthly missing-invoice reminder. Reads Expected_Vendors, Invoices, Error_Log, and Activity_Log. Sends one Gmail digest per YYYY-MM.\n\nTested on self-hosted n8n 3.7.6 (mock-transport runs). Imports on self-hosted n8n 2.50.20 (import only; 3.x recommended). n8n Cloud and live Google OAuth2 have not been verified.",
         "height": 240,
         "width": 420,
         "color": 5
@@ -24,7 +25,8 @@
       "position": [
         -420,
         40
-      ]
+      ],
+      "id": "1efcc887-fd8d-4c75-8e10-38b691b8fe62"
     },
     {
       "parameters": {
@@ -39,7 +41,8 @@
       "position": [
         240,
         40
-      ]
+      ],
+      "id": "5ed167c1-7318-4569-8eca-f658cc998891"
     },
     {
       "parameters": {
@@ -54,7 +57,8 @@
       "position": [
         1400,
         40
-      ]
+      ],
+      "id": "34a410d3-40c2-4ed5-89d2-64fc07be3aae"
     },
     {
       "parameters": {
@@ -72,11 +76,12 @@
       },
       "name": "Run monthly",
       "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.2,
+      "typeVersion": 1.4,
       "position": [
         0,
         280
-      ]
+      ],
+      "id": "9190c1af-89d3-4caf-81c3-84320382e7e7"
     },
     {
       "parameters": {
@@ -113,7 +118,8 @@
       "position": [
         260,
         400
-      ]
+      ],
+      "id": "4f9aa5c9-d932-4c43-85c1-d2e4cdf9a135"
     },
     {
       "parameters": {
@@ -151,7 +157,8 @@
       "maxTries": 3,
       "waitBetweenTries": 2000,
       "onError": "continueErrorOutput",
-      "executeOnce": true
+      "executeOnce": true,
+      "id": "1d7c3619-b2e2-42cf-8af1-8250c7afaded"
     },
     {
       "parameters": {
@@ -189,7 +196,8 @@
       "maxTries": 3,
       "waitBetweenTries": 2000,
       "onError": "continueErrorOutput",
-      "executeOnce": true
+      "executeOnce": true,
+      "id": "d91a3657-7baf-4d8b-8c09-adf733182340"
     },
     {
       "parameters": {
@@ -227,7 +235,8 @@
       "maxTries": 3,
       "waitBetweenTries": 2000,
       "onError": "continueErrorOutput",
-      "executeOnce": true
+      "executeOnce": true,
+      "id": "9f340b92-36c6-4507-8f08-15bf252839c3"
     },
     {
       "parameters": {
@@ -265,7 +274,8 @@
       "maxTries": 3,
       "waitBetweenTries": 2000,
       "onError": "continueErrorOutput",
-      "executeOnce": true
+      "executeOnce": true,
+      "id": "0f3bb8ad-cb7e-4aac-8ebb-9906e785bd91"
     },
     {
       "parameters": {
@@ -280,7 +290,8 @@
         1560,
         400
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "42e6a3c3-ad0c-4d3b-884f-95725ded90f6"
     },
     {
       "parameters": {
@@ -311,7 +322,8 @@
       "position": [
         1820,
         400
-      ]
+      ],
+      "id": "709e39e2-f5ab-4c55-8099-216cd1cff245"
     },
     {
       "parameters": {},
@@ -321,7 +333,8 @@
       "position": [
         2080,
         560
-      ]
+      ],
+      "id": "9f8676ca-7955-4140-8516-0ddd5b498ae6"
     },
     {
       "parameters": {
@@ -333,11 +346,12 @@
         "message": "={{ $json.digest_text }}",
         "options": {
           "appendAttribution": false
-        }
+        },
+        "authentication": "oAuth2"
       },
       "name": "Send missing invoice reminder",
       "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.2,
+      "typeVersion": 2.3,
       "position": [
         2080,
         400
@@ -345,7 +359,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "1e0e59df-c677-4295-823a-528dc6563c67"
     },
     {
       "parameters": {
@@ -360,7 +375,8 @@
         2340,
         400
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "83fb35b1-f834-45c0-88f9-ecc1101f5829"
     },
     {
       "parameters": {
@@ -397,7 +413,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "26c95204-a444-46d7-86c6-3df0428d039b"
     },
     {
       "parameters": {
@@ -412,7 +429,8 @@
         1560,
         760
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "4b47b9f6-2166-42d2-87d8-7f0f81939b7a"
     },
     {
       "parameters": {
@@ -449,7 +467,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "b1c91065-4e68-4d13-895b-eace7463cd4b"
     }
   ],
   "connections": {

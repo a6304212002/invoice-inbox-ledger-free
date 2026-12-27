@@ -9,11 +9,12 @@
       "position": [
         0,
         500
-      ]
+      ],
+      "id": "314e8ab2-4a09-43da-8626-cb0abdf505b9"
     },
     {
       "parameters": {
-        "content": "Gmail invoice and receipt archival. Rule filter, built-in PDF text extraction, regex parsing, Drive YYYY/MM folders, and idempotent Google Sheets ledger writes. No OCR.",
+        "content": "Gmail invoice and receipt archival. Rule filter, built-in PDF text extraction, regex parsing, Drive YYYY/MM folders, and idempotent Google Sheets ledger writes. No OCR.\n\nTested on self-hosted n8n 3.7.6 (mock-transport runs). Imports on self-hosted n8n 2.50.20 (import only; 3.x recommended). n8n Cloud and live Google OAuth2 have not been verified.",
         "height": 280,
         "width": 400,
         "color": 5
@@ -24,7 +25,8 @@
       "position": [
         -420,
         40
-      ]
+      ],
+      "id": "df7dd30e-4987-40d7-8438-52f1a310e934"
     },
     {
       "parameters": {
@@ -39,7 +41,8 @@
       "position": [
         240,
         40
-      ]
+      ],
+      "id": "e046e34c-86c0-460c-8184-a988924beae5"
     },
     {
       "parameters": {
@@ -54,7 +57,8 @@
       "position": [
         1600,
         40
-      ]
+      ],
+      "id": "46ce240c-8587-441d-82b0-06363fd38895"
     },
     {
       "parameters": {
@@ -96,7 +100,8 @@
       "position": [
         520,
         400
-      ]
+      ],
+      "id": "1b61e467-481f-4d71-8740-a84e931e30bb"
     },
     {
       "parameters": {
@@ -109,11 +114,12 @@
         },
         "options": {
           "downloadAttachments": true
-        }
+        },
+        "authentication": "oAuth2"
       },
       "name": "Poll Gmail invoices",
       "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.2,
+      "typeVersion": 2.3,
       "position": [
         260,
         500
@@ -122,7 +128,8 @@
       "maxTries": 3,
       "waitBetweenTries": 2000,
       "onError": "continueErrorOutput",
-      "alwaysOutputData": true
+      "alwaysOutputData": true,
+      "id": "4be02352-f602-4cb0-82a1-99a4ff8f92b5"
     },
     {
       "parameters": {
@@ -139,7 +146,8 @@
         },
         "options": {
           "downloadAttachments": true
-        }
+        },
+        "authentication": "oAuth2"
       },
       "name": "Gmail invoice poll",
       "type": "n8n-nodes-base.gmailTrigger",
@@ -147,13 +155,14 @@
       "position": [
         0,
         280
-      ]
+      ],
+      "id": "17bb26ed-7308-4c20-8d16-edeb19a0d121"
     },
     {
       "parameters": {
         "mode": "runOnceForAllItems",
         "language": "javaScript",
-        "jsCode": "const defaults = $('Set archive defaults').first().json || {};\nconst items = $input.all();\nconst out = [];\nfor (let i = 0; i < items.length; i++) {\n  const item = items[i];\n  const j = item.json || {};\n  const binary = Object.assign({}, item.binary || {});\n  let attachment_name = j.attachment_name || j.fileName || j.filename || '';\n  let mime = j.mime_type || j.mimeType || '';\n  const keys = Object.keys(binary);\n  if (!attachment_name && keys.length) {\n    const meta = binary[keys[0]] || {};\n    attachment_name = meta.fileName || meta.filename || keys[0];\n    mime = mime || meta.mimeType || '';\n  }\n  if (j.attachment_base64 && !binary.data) {\n    const buf = Buffer.from(String(j.attachment_base64), 'base64');\n    binary.data = await this.helpers.prepareBinaryData(buf, attachment_name || 'attachment.pdf', mime || 'application/pdf');\n  } else if (!binary.data && keys.length) {\n    binary.data = binary[keys[0]];\n  }\n  const sender = j.sender || j.from || (j.From && (j.From.text || j.From)) || '';\n  const subject = j.subject || j.Subject || '';\n  const message_id = String(j.message_id || j.messageId || j.id || '');\n  const body_text = j.body_text || j.text || j.snippet || j.textPlain || '';\n  out.push({\n    json: {\n      ...j,\n      sender: String(sender),\n      subject: String(subject),\n      message_id,\n      attachment_name: String(attachment_name || ''),\n      mime_type: String(mime || ''),\n      body_text: String(body_text || ''),\n      spreadsheet_id: defaults.spreadsheet_id,\n      drive_root_folder_id: defaults.drive_root_folder_id,\n      reminder_email: defaults.reminder_email,\n      timezone: defaults.timezone || 'Asia/Taipei',\n      invoice_keywords: defaults.invoice_keywords || 'invoice,receipt',\n    },\n    binary,\n  });\n}\nif (!out.length) return [{ json: { empty_marker: true, message_id: '' } }];\nreturn out;\n"
+        "jsCode": "function senderText(value) {\n  if (value == null || value === '') return '';\n  if (typeof value === 'string') return value;\n  if (typeof value === 'object') {\n    if (value.text) return String(value.text);\n    const first = Array.isArray(value.value) ? value.value[0] : null;\n    if (first) {\n      const name = first.name ? String(first.name).trim() : '';\n      const address = first.address ? String(first.address).trim() : '';\n      if (name && address) return name + ' <' + address + '>';\n      return address || name || '';\n    }\n  }\n  return String(value);\n}\nconst defaults = $('Set archive defaults').first().json || {};\nconst items = $input.all();\nconst out = [];\nfor (let i = 0; i < items.length; i++) {\n  const item = items[i];\n  const j = item.json || {};\n  const binary = Object.assign({}, item.binary || {});\n  let attachment_name = j.attachment_name || j.fileName || j.filename || '';\n  let mime = j.mime_type || j.mimeType || '';\n  const keys = Object.keys(binary);\n  if (!attachment_name && keys.length) {\n    const meta = binary[keys[0]] || {};\n    attachment_name = meta.fileName || meta.filename || keys[0];\n    mime = mime || meta.mimeType || '';\n  }\n  if (j.attachment_base64 && !binary.data) {\n    const buf = Buffer.from(String(j.attachment_base64), 'base64');\n    binary.data = await this.helpers.prepareBinaryData(buf, attachment_name || 'attachment.pdf', mime || 'application/pdf');\n  } else if (!binary.data && keys.length) {\n    binary.data = binary[keys[0]];\n  }\n  const sender = senderText(j.sender || j.from || j.From || '');\n  const subject = j.subject || j.Subject || '';\n  const message_id = String(j.message_id || j.messageId || j.id || '');\n  const body_text = j.body_text || j.text || j.snippet || j.textPlain || '';\n  out.push({\n    json: {\n      ...j,\n      sender: senderText(sender),\n      subject: String(subject),\n      message_id,\n      attachment_name: String(attachment_name || ''),\n      mime_type: String(mime || ''),\n      body_text: String(body_text || ''),\n      spreadsheet_id: defaults.spreadsheet_id,\n      drive_root_folder_id: defaults.drive_root_folder_id,\n      reminder_email: defaults.reminder_email,\n      timezone: defaults.timezone || 'Asia/Taipei',\n      invoice_keywords: defaults.invoice_keywords || 'invoice,receipt',\n    },\n    binary,\n  });\n}\nif (!out.length) return [{ json: { empty_marker: true, message_id: '' } }];\nreturn out;\n"
       },
       "name": "Normalize intake",
       "type": "n8n-nodes-base.code",
@@ -162,7 +171,8 @@
         780,
         400
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "0ed05aa7-c14a-4366-877b-a85e476a2149"
     },
     {
       "parameters": {
@@ -193,7 +203,8 @@
       "position": [
         1040,
         400
-      ]
+      ],
+      "id": "303c6372-c84f-4a53-892e-a863b5c3f587"
     },
     {
       "parameters": {},
@@ -203,7 +214,8 @@
       "position": [
         1300,
         560
-      ]
+      ],
+      "id": "79261bfa-8793-496b-89a9-61e6b9eae8a1"
     },
     {
       "parameters": {
@@ -218,7 +230,8 @@
         1300,
         400
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "2e5f69a8-07f3-4c74-8767-af86a0acd561"
     },
     {
       "parameters": {
@@ -249,7 +262,8 @@
       "position": [
         1560,
         400
-      ]
+      ],
+      "id": "a99aeaa1-b2bd-44d5-8075-0b14d4aac082"
     },
     {
       "parameters": {},
@@ -259,7 +273,8 @@
       "position": [
         1820,
         560
-      ]
+      ],
+      "id": "50a62904-46a2-44ae-879b-fa7acc62a22c"
     },
     {
       "parameters": {
@@ -290,7 +305,8 @@
       "position": [
         1820,
         400
-      ]
+      ],
+      "id": "e574fb75-2d4b-4eb2-8d0d-8f605a51f7be"
     },
     {
       "parameters": {
@@ -308,7 +324,8 @@
         2080,
         320
       ],
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "id": "f38525f4-e6d9-4dfb-85a9-7a95ad746eb9"
     },
     {
       "parameters": {
@@ -323,7 +340,8 @@
         2080,
         500
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "f958aaf5-e458-4c1e-8490-b3df599a8c92"
     },
     {
       "parameters": {
@@ -338,7 +356,8 @@
         2340,
         400
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "a8db39a3-c8d6-421e-826c-879036b871fb"
     },
     {
       "parameters": {
@@ -351,7 +370,7 @@
           },
           "conditions": [
             {
-              "leftValue": "={{ $json.parse_complete }}",
+              "leftValue": "={{ $('Parse invoice fields').item.json.parse_complete }}",
               "operator": {
                 "type": "boolean",
                 "operation": "true",
@@ -369,7 +388,8 @@
       "position": [
         2600,
         400
-      ]
+      ],
+      "id": "cd16196c-d23d-4b63-8e90-dbecdf8ff98c"
     },
     {
       "parameters": {
@@ -384,7 +404,8 @@
         2860,
         620
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "e264ca43-e9b3-4821-8f72-8b492937e9aa"
     },
     {
       "parameters": {
@@ -421,7 +442,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "f718f3e8-6d7d-4228-8208-478b40b1e420"
     },
     {
       "parameters": {
@@ -436,7 +458,8 @@
         3380,
         620
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "ea6c97fa-9fec-40d3-8e67-eb6abf6d77c8"
     },
     {
       "parameters": {
@@ -473,7 +496,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "237ccf8f-9305-4b25-859c-29a288572379"
     },
     {
       "parameters": {
@@ -520,7 +544,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "201b2a42-a332-4b37-8c79-49915ff87085"
     },
     {
       "parameters": {
@@ -551,7 +576,8 @@
       "position": [
         3120,
         400
-      ]
+      ],
+      "id": "70487e4e-5b64-45a2-8cb1-c01930bb401d"
     },
     {
       "parameters": {
@@ -566,7 +592,8 @@
         3380,
         220
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "f4f209ef-2c66-4d1e-8707-636ad7f9457e"
     },
     {
       "parameters": {
@@ -603,7 +630,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "423e5080-af2f-4e00-86ba-995a8730eb56"
     },
     {
       "parameters": {
@@ -635,7 +663,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "b5c34ff7-1610-49d4-82df-c13aa38fcc25"
     },
     {
       "parameters": {
@@ -666,7 +695,8 @@
       "position": [
         3640,
         400
-      ]
+      ],
+      "id": "771094b0-63ec-4b26-8c89-bee51386e1d5"
     },
     {
       "parameters": {
@@ -696,7 +726,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "c69bf4c7-9df7-4bc4-8ae2-8350408c4dbe"
     },
     {
       "parameters": {
@@ -728,7 +759,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "1095a451-755f-488f-8b48-b11b02381d8d"
     },
     {
       "parameters": {
@@ -759,7 +791,8 @@
       "position": [
         4420,
         400
-      ]
+      ],
+      "id": "3b68be73-d3d3-4a7e-87be-3c98f2e59035"
     },
     {
       "parameters": {
@@ -789,7 +822,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "3500b4da-5b37-4b41-840d-418faa72a87c"
     },
     {
       "parameters": {
@@ -804,7 +838,8 @@
         4940,
         400
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "84ac155e-39fb-44ed-81c7-1726685f277c"
     },
     {
       "parameters": {
@@ -835,7 +870,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "bba238d6-1ff8-468e-8ee9-e134f6ff8af9"
     },
     {
       "parameters": {
@@ -850,7 +886,8 @@
         5460,
         400
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "26279df6-b300-4a18-8cc6-8f62f23c762c"
     },
     {
       "parameters": {
@@ -887,7 +924,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "1cb37f03-8cae-4c64-80eb-5f1fc21351d2"
     },
     {
       "parameters": {
@@ -902,7 +940,8 @@
         5980,
         400
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "2391ab69-8fcc-40f8-81e7-cde328f84b5a"
     },
     {
       "parameters": {
@@ -939,7 +978,8 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "2c621683-5d0f-4453-8aab-88f25b6838d4"
     },
     {
       "parameters": {
@@ -954,7 +994,8 @@
         2600,
         900
       ],
-      "notes": "Run Once for All Items."
+      "notes": "Run Once for All Items.",
+      "id": "5a876b34-653e-409d-88a1-a1f25706dff1"
     },
     {
       "parameters": {
@@ -991,7 +1032,49 @@
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 2000,
-      "onError": "continueErrorOutput"
+      "onError": "continueErrorOutput",
+      "id": "0b7db4c2-fc85-414b-828c-1895ca893879"
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "name": "Loop invoices",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1820,
+        240
+      ],
+      "id": "f6e717ac-05f8-4c05-8546-d8dcf8b314c2"
+    },
+    {
+      "parameters": {},
+      "name": "Invoice loop done",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        120
+      ],
+      "id": "9b308333-2e14-42e8-881a-4d23c7a40c53"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "try {\n  if (!$('Loop invoices').all().length) return [];\n} catch (e) {\n  return [];\n}\nreturn [{ json: { resume_loop: true } }];\n"
+      },
+      "name": "Resume invoice loop",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        900
+      ],
+      "notes": "Run Once for All Items.",
+      "id": "f2387e04-35cf-4387-8188-90d915825efd"
     }
   ],
   "connections": {
@@ -1090,7 +1173,7 @@
       "main": [
         [
           {
-            "node": "Is PDF",
+            "node": "Loop invoices",
             "type": "main",
             "index": 0
           }
@@ -1148,7 +1231,7 @@
       "main": [
         [
           {
-            "node": "Parse complete",
+            "node": "Lookup existing invoice",
             "type": "main",
             "index": 0
           }
@@ -1159,7 +1242,7 @@
       "main": [
         [
           {
-            "node": "Lookup existing invoice",
+            "node": "Search year folder",
             "type": "main",
             "index": 0
           }
@@ -1242,7 +1325,7 @@
         ],
         [
           {
-            "node": "Search year folder",
+            "node": "Parse complete",
             "type": "main",
             "index": 0
           }
@@ -1439,7 +1522,13 @@
     },
     "Log invoice replay": {
       "main": [
-        [],
+        [
+          {
+            "node": "Loop invoices",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Archive format service error",
@@ -1451,7 +1540,13 @@
     },
     "Log invoice archived": {
       "main": [
-        [],
+        [
+          {
+            "node": "Loop invoices",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Archive format service error",
@@ -1463,7 +1558,13 @@
     },
     "Append needs_review invoice": {
       "main": [
-        [],
+        [
+          {
+            "node": "Loop invoices",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Archive format service error",
@@ -1478,6 +1579,47 @@
         [
           {
             "node": "Archive append Error_Log service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop invoices": {
+      "main": [
+        [
+          {
+            "node": "Invoice loop done",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archive append Error_Log service": {
+      "main": [
+        [
+          {
+            "node": "Resume invoice loop",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Resume invoice loop": {
+      "main": [
+        [
+          {
+            "node": "Loop invoices",
             "type": "main",
             "index": 0
           }
