@@ -14,7 +14,7 @@
     },
     {
       "parameters": {
-        "content": "Gmail invoice and receipt archival. Rule filter, built-in PDF text extraction, regex parsing, Drive YYYY/MM folders, and idempotent Google Sheets ledger writes. No OCR.\n\nTested on self-hosted n8n 3.7.6 (mock-transport runs). Imports on self-hosted n8n 2.50.20 (import only; 3.x recommended). n8n Cloud and live Google OAuth2 have not been verified.",
+        "content": "Gmail invoice and receipt archival. Rule filter, built-in PDF text extraction, regex parsing, Drive YYYY/MM folders, and idempotent Google Sheets ledger writes. No OCR.\n\nTested on self-hosted n8n 3.0.0, 3.4.1, 3.6.8 and 3.7.6 (real import and mock-transport runs). Imports on self-hosted n8n 2.50.20 (import only; 3.x recommended). n8n Cloud and live Google OAuth2 have not been verified.",
         "height": 280,
         "width": 400,
         "color": 5
@@ -119,7 +119,7 @@
       },
       "name": "Poll Gmail invoices",
       "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.3,
+      "typeVersion": 2.2,
       "position": [
         260,
         500
