@@ -7,4 +7,4 @@
 5. Run Free 1 with the synthetic payloads in `test-data/`. One poll books every invoice candidate in that inbox batch.
 6. Run Free 2 after Expected_Vendors and Invoices have rows.
 
-Tested on self-hosted n8n 3.7.6 (mock-transport runs). Imports on self-hosted n8n 2.50.20 (import only; 3.x recommended). n8n Cloud and live Google OAuth2 have not been verified.
+Tested on self-hosted n8n 3.0.0, 3.4.1, 3.6.8 and 3.7.6 (real import and mock-transport runs). Imports on self-hosted n8n 2.50.20 (import only; 3.x recommended). n8n Cloud and live Google OAuth2 have not been verified.
